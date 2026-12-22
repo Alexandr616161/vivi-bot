@@ -55,7 +55,7 @@ async def test_send():
     }
     payload = {
         "messaging_product": "whatsapp",
-        "to": "77059990108",
+        "to": "787059990108",
         "type": "template",
         "template": {"name": "hello_world", "language": {"code": "en_US"}},
     }
