@@ -47,6 +47,23 @@ async def receive_message(request: Request):
     return {"status": "ok"}
 
 
+@app.get("/test")
+async def test_send():
+    headers = {
+        "Authorization": f"Bearer {WA_TOKEN}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "messaging_product": "whatsapp",
+        "to": "77059990108",
+        "type": "template",
+        "template": {"name": "hello_world", "language": {"code": "en_US"}},
+    }
+    async with httpx.AsyncClient() as client:
+        r = await client.post(GRAPH_URL, headers=headers, json=payload)
+    return {"status": r.status_code, "response": r.json()}
+
+
 async def send_text(to: str, text: str):
     headers = {
         "Authorization": f"Bearer {WA_TOKEN}",
@@ -61,18 +78,3 @@ async def send_text(to: str, text: str):
     async with httpx.AsyncClient() as client:
         r = await client.post(GRAPH_URL, headers=headers, json=payload)
         print("SEND:", r.status_code, r.text)
-       @app.get("/test")
-async def test_send():
-    headers = {
-        "Authorization": f"Bearer {WA_TOKEN}",
-        "Content-Type": "application/json",
-    }
-    payload = {
-        "messaging_product": "whatsapp",
-        "to": "77059990108",
-        "type": "template",
-        "template": {"name": "hello_world", "language": {"code": "en_US"}},
-    }
-    async with httpx.AsyncClient() as client:
-        r = await client.post(GRAPH_URL, headers=headers, json=payload)
-    return {"status": r.status_code, "response": r.json()} 
